@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "title": "collateral-eligibility-reproduction",
+  "version": "1.0.0",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 48,
+      "sha256": "574d52d3d2c33a501582d73751f25a5833374c732b08263825b8948807617ed5"
+    },
+    {
+      "path": "CITATION.cff",
+      "bytes": 895,
+      "sha256": "dfb15e47c4155ed6b0da6e54545f24e1bea71e29015fc62f366e3b44dfbcc1f7"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1068,
+      "sha256": "9cdd78ca82546fcffcb90f40afbc03e5766197f1c6484e9eb8471e19e6123aad"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2434,
+      "sha256": "614b675dcaafc619996bc052068007f0cc67cd4d9b627ce58fb25b4d6afaac1b"
+    },
+    {
+      "path": "REPRODUCE.md",
+      "bytes": 2749,
+      "sha256": "6cf410440e2451fc875018604bd9096df380aa5a844d90e5f609ccfcb1a3453c"
+    },
+    {
+      "path": "RIGHTS.md",
+      "bytes": 419,
+      "sha256": "2e1e40e3ea3565dc8bf3c1fb7775a23ab142ce6adfe82818427daf8d907f09c0"
+    },
+    {
+      "path": "code/figures.py",
+      "bytes": 9452,
+      "sha256": "0acf202e945faa3cdca9d2dbca90d8742c972f67b59586b13c3e3227c9d340a4"
+    },
+    {
+      "path": "code/reproduce.py",
+      "bytes": 3906,
+      "sha256": "18e4fc0223dbc13e83630208ef08bff8f72454f3ff39391ca0d560716567e11f"
+    },
+    {
+      "path": "code/verify_activity.py",
+      "bytes": 4141,
+      "sha256": "3981fc6305b1114a5a210c2963cf24dd0a76e7b0dbd367d321310eb0b27906db"
+    },
+    {
+      "path": "code/verify_multiple.py",
+      "bytes": 5025,
+      "sha256": "20ba8c3852e558715a4920f10ad95a9cda1fcb7b13759e25590e8b2efc717822"
+    },
+    {
+      "path": "code/verify_reproduction.py",
+      "bytes": 1021,
+      "sha256": "661a6e3ef1dcd68564ae9e92ba23ee9ab5ae1a265a54806db6b31f64939bca2b"
+    },
+    {
+      "path": "code/verify_unique.py",
+      "bytes": 1574,
+      "sha256": "92cc97d3e6d81c4c9d3c47ce30e76d7f767835dbd92d7e8effb25ed51b6408f2"
+    },
+    {
+      "path": "figures/README.md",
+      "bytes": 2594,
+      "sha256": "f5c5365b8017739724431ae3355ae0a0f65b2f6d46a4a5bf16898572065b0475"
+    },
+    {
+      "path": "figures/activity_boundary.pdf",
+      "bytes": 30162,
+      "sha256": "ce6461dd0cc1c45ee4731bd1167fd3bfa46a7508950984cc7fb6089b05734e6c"
+    },
+    {
+      "path": "figures/equilibrium_comparison.pdf",
+      "bytes": 22655,
+      "sha256": "7e4b8b509b9a876c32ad06967808baa0bf3bf1dd2e83a0bff58d7788b20b8ff4"
+    },
+    {
+      "path": "figures/equilibrium_curves.csv",
+      "bytes": 395934,
+      "sha256": "95f76eff6aa4098c1acdd3ac08d6b6b71ada6fcc32a653426fea6bce430e2457"
+    },
+    {
+      "path": "figures/unique_fee_bounds.csv",
+      "bytes": 42419,
+      "sha256": "2d4c58c45d7b508a54795152734abe7c5f34dcfb8f80d81122130c735c80fb36"
+    },
+    {
+      "path": "figures/unique_reversal.pdf",
+      "bytes": 39528,
+      "sha256": "2ad644ce375692cc541803c7b54ba74a8edcc1672ab523de4e7590ff8b7d20cd"
+    },
+    {
+      "path": "figures/unique_reversal_curves.csv",
+      "bytes": 43651,
+      "sha256": "95ee5834fba7e1675435ce7a332f0c9c62b877b913db250274c5ce1b495e8811"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 32,
+      "sha256": "279c2e593d25ef789c88a313d0c03c96533e9e52429e63ac5684deef9add9eab"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the associated article when using these materials."
+title: "Reproduction materials for When Collateral Eligibility Increases Treasury Scarcity"
+type: software
+authors:
+  - family-names: Bodon
+    given-names: Mateo
+    affiliation: "Yale University, New Haven, Connecticut, USA"
+    orcid: "https://orcid.org/0009-0004-5012-835X"
+version: "1.0.0"
+license: MIT
+abstract: "Cheaper collateral can expand financial activity and money market fund subscriptions enough to raise demand for the underlying Treasury bills. The paper establishes an all-equilibria reversal and a separate unique-equilibrium reversal, then identifies expenditure and activity conditions under which eligibility instead relieves scarcity."
+keywords:
+  - collateral eligibility
+  - Treasury convenience yield
+  - money market funds
+  - endogenous subscriptions
+  - financial activity
