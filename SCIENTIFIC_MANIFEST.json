@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "title": "collateral-eligibility-reproduction",
-  "version": "1.0.0",
+  "version": "1.1.0-rc.1",
   "files": [
     {
       "path": ".gitignore",
@@ -10,8 +10,13 @@
     },
     {
       "path": "CITATION.cff",
-      "bytes": 895,
-      "sha256": "dfb15e47c4155ed6b0da6e54545f24e1bea71e29015fc62f366e3b44dfbcc1f7"
+      "bytes": 1052,
+      "sha256": "c51c2210e5c586532110a46de2536f1ea394b4b7cccd6a0a5668d6dc33149db2"
+    },
+    {
+      "path": "CLEARING.md",
+      "bytes": 5908,
+      "sha256": "f4dbd9f10722e1949aab31b643c48fccc7649437eb4288c95541f21b03eae1e5"
     },
     {
       "path": "LICENSE",
@@ -20,13 +25,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 2434,
-      "sha256": "614b675dcaafc619996bc052068007f0cc67cd4d9b627ce58fb25b4d6afaac1b"
+      "bytes": 2832,
+      "sha256": "83e5fa17ea9f5a4337335db1f75ca45fd621dae1859fb0b5f0bd8aa23a249d03"
     },
     {
       "path": "REPRODUCE.md",
-      "bytes": 2749,
-      "sha256": "6cf410440e2451fc875018604bd9096df380aa5a844d90e5f609ccfcb1a3453c"
+      "bytes": 4023,
+      "sha256": "772f424b76ef935882aa1a175a53d810db995c14f629b195340df2a509725862"
     },
     {
       "path": "RIGHTS.md",
@@ -34,14 +39,24 @@
       "sha256": "2e1e40e3ea3565dc8bf3c1fb7775a23ab142ce6adfe82818427daf8d907f09c0"
     },
     {
+      "path": "code/certify_clearing.py",
+      "bytes": 7122,
+      "sha256": "43b984ff6689b209e27fcd04130876423daa3bfb1f158f4424723ac05cd215bd"
+    },
+    {
       "path": "code/figures.py",
       "bytes": 9452,
       "sha256": "0acf202e945faa3cdca9d2dbca90d8742c972f67b59586b13c3e3227c9d340a4"
     },
     {
+      "path": "code/preview.py",
+      "bytes": 6324,
+      "sha256": "f47ff938e352cc6801606ce3fe922f45712a417ca02ee189859749ab213b3062"
+    },
+    {
       "path": "code/reproduce.py",
-      "bytes": 3906,
-      "sha256": "18e4fc0223dbc13e83630208ef08bff8f72454f3ff39391ca0d560716567e11f"
+      "bytes": 4235,
+      "sha256": "3e1ef7d95483d7f1c77cd85022ec4d2d23e9a46be9d63e04f10880e149d18170"
     },
     {
       "path": "code/verify_activity.py",
@@ -62,6 +77,11 @@
       "path": "code/verify_unique.py",
       "bytes": 1574,
       "sha256": "92cc97d3e6d81c4c9d3c47ce30e76d7f767835dbd92d7e8effb25ed51b6408f2"
+    },
+    {
+      "path": "docs/spreads.svg",
+      "bytes": 4397,
+      "sha256": "b597b42ce506920190cda250dc6417ad915cba270b8e28df2d708f5065f887ab"
     },
     {
       "path": "figures/README.md",
@@ -102,6 +122,11 @@
       "path": "requirements.txt",
       "bytes": 32,
       "sha256": "279c2e593d25ef789c88a313d0c03c96533e9e52429e63ac5684deef9add9eab"
+    },
+    {
+      "path": "tests/test_clearing.py",
+      "bytes": 7322,
+      "sha256": "0958e0c0ab0d513c2fdc2167b23b5ebc1122e76bd256a70f8da5b81429c3d77d"
     }
   ]
 }

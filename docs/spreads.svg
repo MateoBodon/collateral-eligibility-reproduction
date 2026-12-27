@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="688" height="440" viewBox="0 0 688 440" role="img" aria-labelledby="title desc">
+<title id="title">All clearing spreads on three schedules</title>
+<desc id="desc">Eligible spreads are above control in all three cases. Holding quantity fixed puts each spread below control. The smallest rise is 0.00367170 in the unique case.</desc>
+<rect width="688" height="440" fill="#f8fafc" rx="14"/>
+<g font-family="Helvetica,Arial,sans-serif" font-size="21" fill="#233950">
+<text x="26" y="38" font-size="23" font-weight="bold">Scarcity spread at clearing</text>
+<text x="660" y="38" text-anchor="end">Fund exit = 1</text>
+<path d="M38.000 67 l11 11 -11 11 -11 -11 Z" fill="#ad4b05"/>
+<text x="57" y="85">Fixed quantity</text>
+<rect x="275.000" y="71" width="14" height="14" fill="#fff" stroke="#233950" stroke-width="3.5"/>
+<text x="301" y="85">Control</text>
+<circle cx="468.000" cy="78" r="9" fill="#106e66"/>
+<text x="487" y="85">With eligibility</text>
+<text x="26" y="135" font-weight="bold">Capped ineligible</text>
+<text x="660" y="135" text-anchor="end" fill="#106e66">Smallest rise  +0.13492628</text>
+<path d="M48 170 H636" stroke="#b9c7d5" stroke-width="2"/>
+<path d="M48 149 v42" stroke="#d6dee6" stroke-width="1.5"/>
+<path d="M132 149 v42" stroke="#d6dee6" stroke-width="1.5"/>
+<path d="M216 149 v42" stroke="#d6dee6" stroke-width="1.5"/>
+<path d="M300 149 v42" stroke="#d6dee6" stroke-width="1.5"/>
+<path d="M384 149 v42" stroke="#d6dee6" stroke-width="1.5"/>
+<path d="M468 149 v42" stroke="#d6dee6" stroke-width="1.5"/>
+<path d="M552 149 v42" stroke="#d6dee6" stroke-width="1.5"/>
+<path d="M636 149 v42" stroke="#d6dee6" stroke-width="1.5"/>
+<path d="M90.000 170 l11 11 -11 11 -11 -11 Z" fill="#ad4b05"/>
+<rect x="204.448" y="174" width="14" height="14" fill="#fff" stroke="#233950" stroke-width="3.5"/>
+<circle cx="324.786" cy="159" r="9" fill="#106e66"/>
+<circle cx="510.000" cy="159" r="9" fill="#106e66"/>
+<circle cx="603.333" cy="159" r="9" fill="#106e66"/>
+<text x="26" y="233" font-weight="bold">Responsive ineligible</text>
+<text x="660" y="233" text-anchor="end" fill="#106e66">Smallest rise  +0.16730521</text>
+<path d="M48 268 H636" stroke="#b9c7d5" stroke-width="2"/>
+<path d="M48 247 v42" stroke="#d6dee6" stroke-width="1.5"/>
+<path d="M132 247 v42" stroke="#d6dee6" stroke-width="1.5"/>
+<path d="M216 247 v42" stroke="#d6dee6" stroke-width="1.5"/>
+<path d="M300 247 v42" stroke="#d6dee6" stroke-width="1.5"/>
+<path d="M384 247 v42" stroke="#d6dee6" stroke-width="1.5"/>
+<path d="M468 247 v42" stroke="#d6dee6" stroke-width="1.5"/>
+<path d="M552 247 v42" stroke="#d6dee6" stroke-width="1.5"/>
+<path d="M636 247 v42" stroke="#d6dee6" stroke-width="1.5"/>
+<path d="M276.295 268 l11 11 -11 11 -11 -11 Z" fill="#ad4b05"/>
+<rect x="293.000" y="272" width="14" height="14" fill="#fff" stroke="#233950" stroke-width="3.5"/>
+<circle cx="440.536" cy="257" r="9" fill="#106e66"/>
+<circle cx="510.000" cy="257" r="9" fill="#106e66"/>
+<circle cx="592.524" cy="257" r="9" fill="#106e66"/>
+<text x="26" y="331" font-weight="bold">Unique reversal</text>
+<text x="660" y="331" text-anchor="end" fill="#106e66">Smallest rise  +0.00367170</text>
+<path d="M48 366 H636" stroke="#b9c7d5" stroke-width="2"/>
+<path d="M48 345 v42" stroke="#d6dee6" stroke-width="1.5"/>
+<text x="48" y="419" text-anchor="middle">0.2</text>
+<path d="M132 345 v42" stroke="#d6dee6" stroke-width="1.5"/>
+<text x="132" y="419" text-anchor="middle">0.3</text>
+<path d="M216 345 v42" stroke="#d6dee6" stroke-width="1.5"/>
+<text x="216" y="419" text-anchor="middle">0.4</text>
+<path d="M300 345 v42" stroke="#d6dee6" stroke-width="1.5"/>
+<text x="300" y="419" text-anchor="middle">0.5</text>
+<path d="M384 345 v42" stroke="#d6dee6" stroke-width="1.5"/>
+<text x="384" y="419" text-anchor="middle">0.6</text>
+<path d="M468 345 v42" stroke="#d6dee6" stroke-width="1.5"/>
+<text x="468" y="419" text-anchor="middle">0.7</text>
+<path d="M552 345 v42" stroke="#d6dee6" stroke-width="1.5"/>
+<text x="552" y="419" text-anchor="middle">0.8</text>
+<path d="M636 345 v42" stroke="#d6dee6" stroke-width="1.5"/>
+<text x="636" y="419" text-anchor="middle">0.9</text>
+<path d="M150.227 366 l11 11 -11 11 -11 -11 Z" fill="#ad4b05"/>
+<rect x="293.000" y="370" width="14" height="14" fill="#fff" stroke="#233950" stroke-width="3.5"/>
+<circle cx="303.084" cy="355" r="9" fill="#106e66"/>
+</g></svg>

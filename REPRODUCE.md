@@ -29,7 +29,37 @@ Each program can also be run directly with `python3 code/PROGRAM.py`, replacing
 equilibrium ordering and global conditions; these programs check their supporting
 arithmetic and algebra.
 
-## Regenerate figures
+## Optional check of the complete clearing sets
+
+```sh
+python3 code/reproduce.py --clearing
+```
+
+This adds the independent [clearing check](CLEARING.md) to the standard run
+using only Python's standard library. The runner writes rational intervals to
+`work/reproduction/clearing.stdout.txt`, test output to
+`work/reproduction/clearing_tests.stderr.txt` and the status of both steps to
+`work/reproduction/receipt.json`. The independent check covers the three public
+schedules, a fixed-quantity comparison and two nearby fees in the third case.
+
+## Rebuild the README chart and explore the adoption tie
+
+```sh
+python3 code/preview.py
+```
+
+The [preview program](code/preview.py) recomputes the clearing intervals,
+plots their midpoints and compares the rebuilt SVG byte for byte with
+[the supplied chart](docs/spreads.svg). Vertical offsets separate nearby
+markers. Only horizontal position measures spread. The program checks
+demand against supply for three adoption choices at the capped tie using
+both quantity bounds. Open `work/reproduction/adoption.html` in a
+browser to compare them. Keep `spreads.svg` beside it.
+
+The preview uses only the standard library and works offline. It writes
+under `work/reproduction/` and leaves the original figures untouched.
+
+## Regenerate the original figures
 
 Create an isolated environment and install the pinned dependencies:
 
@@ -53,6 +83,6 @@ three CSV coordinate files byte for byte with the supplied values.
 | 3: Activity and expenditure boundary | `activity_boundary.pdf` | Line `rho = 1 - m/W` on 401 equally spaced shares in `[0,1]` |
 
 Read [figures/README.md](figures/README.md) for the model parameters, units and
-interpretation of the curves. No numerical equilibrium-root search or empirical
-estimation is used. Image bytes may depend on the plotting environment; the
+interpretation of the curves. Figure generation uses neither root search nor
+empirical estimation. Image bytes may depend on the plotting environment; the
 runner compares the underlying coordinates exactly.

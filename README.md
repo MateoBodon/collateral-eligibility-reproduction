@@ -1,52 +1,59 @@
-# Reproduction materials
+# When Collateral Eligibility Increases Treasury Scarcity
 
-When Collateral Eligibility Increases Treasury Scarcity
+**A fund can use fewer Treasury bills per unit while buying more bills
+in total.** If eligibility makes collateral cheaper, investors may buy
+enough additional fund units to outweigh the saving on each one. A higher
+scarcity spread then clears the bill market.
 
-Mateo Bodon  
-Yale University, New Haven, Connecticut, USA  
-Corresponding author: mateo.bodon@yale.edu  
-ORCID: 0009-0004-5012-835X
+![Across three model schedules, all seven eligible clearing spreads exceed their respective controls. Holding quantity fixed puts all three spreads below control.](docs/spreads.svg)
 
-Cheaper collateral can expand financial activity and money market fund subscriptions enough to raise demand for the underlying Treasury bills. The paper establishes an all-equilibria reversal and a separate unique-equilibrium reversal, then identifies expenditure and activity conditions under which eligibility instead relieves scarcity.
+Read each row from left to right. The square marks clearing without
+eligibility. Circles mark **every** clearing spread with eligibility.
+There are three in each of the first two examples and one in the third.
+All seven lie to the right of their controls. Even the smallest increase,
+**0.00367170** in the third row, survives a check over the whole schedule.
 
-This repository contains the calculation and figure code, generated model
-values and reproduction instructions for the article. No empirical dataset,
-credentials or proprietary software is needed. The proofs and full model
-arguments are in the separately held article.
+The diamonds ask a different question. What happens if the investor can
+switch into the fund but must keep the original position size? With the
+adoption rule unchanged, each spread falls below control. This mechanical
+comparison illustrates the role of quantity. The model examples neither
+select an equilibrium nor measure real-world effects or welfare.
 
-## Reproduce the calculations
+## Reproduce the comparison
 
-Use Python 3.12. From the repository root, run:
+Run from the repository root with Python 3.12 and assertions enabled.
+Both commands use only the standard library.
 
 ```sh
-python3 code/reproduce.py
+python3 code/reproduce.py --clearing
+python3 code/preview.py
 ```
 
-The standard checks use only the Python standard library. The run checks the two multiple-equilibrium constructions, the
-separate unique-equilibrium construction and the activity interpretation. It
-verifies 38 exact comparisons and a polynomial identity, 14 unique-case checks,
-and 26 activity diagnostics. These checks support the analytical proofs.
+The first command runs the original arithmetic checks, isolates the
+clearing spreads and runs eight tests, including a separate evaluation of
+all 5,804 CSV rows. Omit `--clearing` for the original checks alone.
+The second verifies the chart byte for byte and writes
+`work/reproduction/adoption.html`. Open it locally to see why the first
+diamond requires **partial adoption**. At spread 0.25, full adoption
+leaves bills unsold while zero adoption creates excess demand.
 
-To regenerate all three figures and verify their coordinates, create the pinned
-Python environment described in [REPRODUCE.md](REPRODUCE.md). Standard and figure
-runs write new outputs under `work/reproduction/` and preserve the supplied files.
+## Check the reasoning
 
-## Find the results
+OpenAI Codex wrote the [clearing argument and results](CLEARING.md),
+[certificate](code/certify_clearing.py), [tests](tests/test_clearing.py),
+reader previews and integration edits from the public 1.0.0 schedules.
+The argument also shows how a small fee change can reverse the third
+comparison. The original arithmetic programs, tables and article figures
+are unchanged.
 
-`code/` contains the calculations and figure programs. `figures/` contains the
-vector figures and their coordinates; its [guide](figures/README.md) explains
-units, parameters and interpretation. The programs use explicit
-analytical functions and exact arithmetic; they do not search for equilibrium
-roots or estimate effects from data.
+- [Original figures](figures/README.md) show demand, supply and the activity boundary.
+- [Reproduction guide](REPRODUCE.md) explains the [manifest](SCIENTIFIC_MANIFEST.json),
+  exact intervals, test logs and optional figure rebuild.
 
-[REPRODUCE.md](REPRODUCE.md) maps the programs to results and gives the complete
-commands. `SCIENTIFIC_MANIFEST.json` records the size and SHA-256 identity of
-every distributed file except itself. The runner verifies it before and after
-execution.
+## Cite and reuse
 
-## Citation and reuse
-
-[CITATION.cff](CITATION.cff) identifies the article and author. Cite the article
-title and the version of the reproduction materials used. The original code
-and accompanying documentation use the [MIT License](LICENSE); see
-[RIGHTS.md](RIGHTS.md) for its scope.
+Version `1.1.0-rc.1` identifies this development copy of the software.
+It does not identify an article version or indicate a hosted release.
+The article is held separately.
+See [citation and authorship](CITATION.cff) and the [scope](RIGHTS.md)
+of the [MIT license](LICENSE).

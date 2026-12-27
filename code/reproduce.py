@@ -35,6 +35,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plot-python", type=Path,
                         help="Interpreter with the pinned dependencies for figure regeneration.")
+    parser.add_argument("--clearing", action="store_true",
+                        help="Run the independent clearing certificate and tests.")
     args = parser.parse_args()
     stage = ROOT / "work/reproduction"
     stage.mkdir(parents=True, exist_ok=True)
@@ -59,6 +61,9 @@ def main():
 
     run("arithmetic", [sys.executable, ROOT / "code/verify_reproduction.py"])
     receipt["arithmetic"] = json.loads((stage / "summary.json").read_text())
+    if args.clearing:
+        run("clearing", [sys.executable, ROOT / "code/certify_clearing.py"])
+        run("clearing_tests", [sys.executable, ROOT / "tests/test_clearing.py", "-v"])
     if args.plot_python:
         plot_stage = stage / "figure_rebuild"
         (plot_stage / "code").mkdir(parents=True, exist_ok=True)
