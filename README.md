@@ -50,9 +50,23 @@ are unchanged.
 - [Reproduction guide](REPRODUCE.md) explains the [manifest](SCIENTIFIC_MANIFEST.json),
   exact intervals, test logs and optional figure rebuild.
 
+## Can an old success survive a failed rerun?
+
+An earlier runner could leave a successful receipt in place when a
+later run failed its first input check. The revised runner marks that
+receipt incomplete first. Only a completed run can replace it with a
+pass. Each run starts in a fresh directory. Even when a plotting program
+exits successfully, the runner rejects a missing chart. The
+[regression tests](tests/test_receipt.py) include a rerun with old
+figures still on disk.
+
+OpenAI Codex wrote these checks and the revised runner logic. The
+[reproduction guide](REPRODUCE.md#checking-a-failed-rerun) gives the
+command and explains the limits of the receipt.
+
 ## Cite and reuse
 
-Version `1.1.0-rc.1` identifies this development copy of the software.
+Version `1.1.0-rc.2` identifies this development copy of the software.
 It does not identify an article version or indicate a hosted release.
 The article is held separately.
 See [citation and authorship](CITATION.cff) and the [scope](RIGHTS.md)

@@ -4,7 +4,7 @@ When Collateral Eligibility Increases Treasury Scarcity
 
 Run every command below from the repository root with Python 3.12. The model
 parameters are specified in the programs and the figure guide. No external
-dataset is downloaded. Do not use Python's `-O` option: the checks intentionally
+dataset is downloaded. Omit Python’s `-O` option. The checks intentionally
 use assertions.
 
 ## Standard checks
@@ -18,6 +18,26 @@ The runner verifies the manifest, executes the three arithmetic programs through
 It writes a receipt and program outputs under `work/reproduction/`. A failure
 stops the run and identifies the output to inspect.
 
+Use one run per checkout at a time. Check the exit status first.
+For a valid invocation, the runner replaces the old receipt with
+an incomplete one before it reads the manifest. A successful run ends
+with `status` set to `passed` and `all_requested_checks_passed` set to
+`true`. Inspect the checks listed there to see which options ran.
+Running the separate chart preview leaves that receipt alone.
+
+Each run uses a fresh copy of the verified inputs. The runner checks
+new outputs there before moving them into the work directory. Files
+from other runs can remain there. Use the receipt to tell what was
+rebuilt. A failed run can leave a mixture of files, so only use
+outputs from a successful run. Use a trusted Python interpreter and
+the stated dependencies. Checks assume that the programs execute as
+written.
+
+The runner checks the file names against a fixed list digest, verifies
+the size and SHA-256 of each input and compares the manifest bytes before
+and after execution. This detects internal disagreement. It cannot
+authenticate a substitute copy of both the runner and its inputs.
+
 | Article result | Program in `code/` | Checks |
 |---|---|---|
 | Two multiple-equilibrium constructions | `verify_multiple.py` | 38 exact comparisons and one polynomial identity |
@@ -28,6 +48,16 @@ Each program can also be run directly with `python3 code/PROGRAM.py`, replacing
 `PROGRAM.py` with the chosen filename. The analytical proofs establish existence,
 equilibrium ordering and global conditions; these programs check their supporting
 arithmetic and algebra.
+
+## Checking a failed rerun
+
+Run `python3 tests/test_receipt.py -v` to exercise the command in
+temporary copies. Each starts with a previous success. Changing an
+input, emptying the manifest, duplicating a name, substituting a
+different version, disabling assertions or failing the first program
+must give a nonzero exit status and an incomplete receipt. Separate
+tests simulate a successful exit with missing outputs. They leave
+old files in place and check that the rerun fails anyway.
 
 ## Optional check of the complete clearing sets
 
@@ -71,7 +101,8 @@ python3 -m venv .venv
 
 Installation may require network access; reproduction does not. The final
 command also runs the standard checks. It regenerates three vector PDFs and
-PNG previews in `work/reproduction/figure_rebuild/figures/`, and compares all
+PNG previews in `work/reproduction/figure_rebuild/figures/`. The runner
+checks their names and file headers, records the six hashes and compares all
 three CSV coordinate files byte for byte with the supplied values.
 
 `code/figures.py` draws all three figures from explicit analytical functions:

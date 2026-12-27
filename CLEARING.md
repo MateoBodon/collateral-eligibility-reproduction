@@ -6,11 +6,17 @@ value and the spread falls in all three. The fixed-quantity exercise keeps
 the adoption rule unchanged. It is a mechanical comparison of bill demand,
 with no claim about causality, equilibrium selection or welfare.
 
-| Public schedule | Control | All eligible spreads | Smallest increase | Eligible, quantity fixed |
-|---|---:|---:|---:|---:|
-| Capped ineligible | 0.39458058 | 0.52950685, 0.75, 0.86111111 | 0.13492628 | 0.25 |
-| Responsive ineligible | 0.5 | 0.66730521, 0.75, 0.84824236 | 0.16730521 | 0.47177979 |
-| Unique reversal | 0.5 | 0.50367170 | 0.00367170 | 0.32169906 |
+### Three ways to clear the market
+
+- **Capped ineligible demand.** The control clears at 0.39458058.
+  Eligibility gives 0.52950685, 0.75 or 0.86111111. Even the lowest
+  spread rises by 0.13492628. Fixing quantity gives 0.25.
+- **Responsive ineligible demand.** The control clears at 0.5.
+  Eligibility gives 0.66730521, 0.75 or 0.84824236. The smallest
+  rise is 0.16730521. Fixing quantity gives 0.47177979.
+- **Unique reversal.** The spread goes from 0.5 to 0.50367170.
+  Fixing quantity gives 0.32169906. Here the increase under eligibility is just
+  0.00367170, the smallest of the three.
 
 Units are model spreads with exit at 1. Values are rounded to eight decimal
 places. The [certificate](code/certify_clearing.py) outputs pairs of exact
@@ -25,6 +31,39 @@ Open `work/reproduction/clearing.stdout.txt` for the intervals. The
 [tests](tests/test_clearing.py) independently evaluate the demand formulas in
 50-digit decimal arithmetic, check all 5,804 distributed CSV rows and exercise
 failure cases. The CSVs supply cross-checks only. No grid enters the root count.
+
+## Reconstruct one point on the chart
+
+A clearing spread makes total bill demand equal supply $S$. Before exit,
+$t=1-d$ is the number of bills behind one fund unit. The unit costs
+$f+dt$ in the model, compared with $d$ for a direct holding. The difference
+is $f-d^2$. Eligibility permits switching when $d>\sqrt f$ and either choice
+at equality. The three original schedules use $f=1/16$.
+
+Write $I(d)=\min(H,B/d)$ for ineligible demand and
+$Q(p)=\min(W,(K/p)^{n/q})$ for the eligible investor's quantity at cost $p$.
+Before exit, the two formulas for aggregate demand are
+
+$$
+D_0=t/4+I(d)+Q(d),\qquad D_+=t/4+I(d)+tQ(f+dt).
+$$
+
+| Input | Capped | Responsive | Unique |
+|---|---:|---:|---:|
+| Supply $S$ | 9/16 | 9/16 | 13/8 |
+| Budget $B$ | 1/4 | 3/16 | 1/4 |
+| Cap $H$ | 1/4 | 1/2 | 1 |
+| Cap $W$ | 2 | 2 | 3 |
+| Scale $K$ | 1/4 | 1/4 | 1/2 |
+| $n/q$ | 4 | 4 | 3/2 |
+
+In the unique example at $d=1/2$, background demand is $1/8+1/2=5/8$.
+The eligible investor holds one bill directly. Together these clear
+the control market at $13/8$. A fund unit costs $5/16$, so the investor
+chooses $(8/5)^{3/2}$ units. Each needs only half a bill, yet the new
+position uses about **1.01193 bills**. Holding the position at one unit
+would use **0.5 bills**. This explains why the circle and diamond in the
+last row fall on opposite sides of the square.
 
 ## What the fixed-quantity comparison holds constant
 
@@ -71,7 +110,7 @@ ties can be represented exactly.
 | 0.06502500 | 0.49993446 | Lower |
 
 This cutoff applies to the specified calibration and fee interval only.
-The chart and the first table use the original fee $1/16$.
+The chart and the opening comparison use the original fee $1/16$ for this example.
 
 ## Why the root count covers the whole schedule
 

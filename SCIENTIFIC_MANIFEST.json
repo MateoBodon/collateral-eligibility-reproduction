@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "title": "collateral-eligibility-reproduction",
-  "version": "1.1.0-rc.1",
+  "version": "1.1.0-rc.2",
   "files": [
     {
       "path": ".gitignore",
@@ -11,12 +11,12 @@
     {
       "path": "CITATION.cff",
       "bytes": 1052,
-      "sha256": "c51c2210e5c586532110a46de2536f1ea394b4b7cccd6a0a5668d6dc33149db2"
+      "sha256": "602400e1f416a19060909131caa33e702319d4205ae292836847bfab70f5550b"
     },
     {
       "path": "CLEARING.md",
-      "bytes": 5908,
-      "sha256": "f4dbd9f10722e1949aab31b643c48fccc7649437eb4288c95541f21b03eae1e5"
+      "bytes": 7505,
+      "sha256": "816c359e4cfad8a0c9fcfaa4847046387462026e25a263a2f882d5e59a419093"
     },
     {
       "path": "LICENSE",
@@ -25,13 +25,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 2832,
-      "sha256": "83e5fa17ea9f5a4337335db1f75ca45fd621dae1859fb0b5f0bd8aa23a249d03"
+      "bytes": 3493,
+      "sha256": "ee57cbede3c52765a17ae4f14a88004c8e5bfff072923a67f159dd2fc73fedac"
     },
     {
       "path": "REPRODUCE.md",
-      "bytes": 4023,
-      "sha256": "772f424b76ef935882aa1a175a53d810db995c14f629b195340df2a509725862"
+      "bytes": 5671,
+      "sha256": "01db1e3c9d2737cf20fc90d82ae11f79c296c9de87e6888631c78d40d7a59527"
     },
     {
       "path": "RIGHTS.md",
@@ -55,8 +55,8 @@
     },
     {
       "path": "code/reproduce.py",
-      "bytes": 4235,
-      "sha256": "3e1ef7d95483d7f1c77cd85022ec4d2d23e9a46be9d63e04f10880e149d18170"
+      "bytes": 8490,
+      "sha256": "51f720eae446da2335b2eaffbd50ec6bb5fc3d5e901710b059f555dda18d694b"
     },
     {
       "path": "code/verify_activity.py",
@@ -127,6 +127,11 @@
       "path": "tests/test_clearing.py",
       "bytes": 7322,
       "sha256": "0958e0c0ab0d513c2fdc2167b23b5ebc1122e76bd256a70f8da5b81429c3d77d"
+    },
+    {
+      "path": "tests/test_receipt.py",
+      "bytes": 3810,
+      "sha256": "1a6b807d7bf53c435fea2efc0c1bd03591df7e4cf7a3edfa2fcf89478547d79c"
     }
   ]
 }
