@@ -1,23 +1,32 @@
 # When Collateral Eligibility Increases Treasury Scarcity
 
-**A fund can use fewer Treasury bills per unit while buying more bills
-in total.** If eligibility makes collateral cheaper, investors may buy
-enough additional fund units to outweigh the saving on each one. A higher
-scarcity spread then clears the bill market.
+**A fund can use fewer Treasury bills per unit and still need more
+bills in total.** In these examples from Mateo Bodon’s model, an
+investor can choose between holding bills directly and using eligible
+fund units as collateral. At the original spread, the fund costs
+less. The investor buys enough extra units to outweigh the saving
+on each one.
+
+The horizontal axis shows the spread at which bill demand equals supply.
+Spreads use model units, with fund exit at 1. The fund fee is 1/16. The
+vertical offsets simply separate the markers.
 
 ![Across three model schedules, all seven eligible clearing spreads exceed their respective controls. Holding quantity fixed puts all three spreads below control.](docs/spreads.svg)
 
-Read each row from left to right. The square marks clearing without
-eligibility. Circles mark **every** clearing spread with eligibility.
-There are three in each of the first two examples and one in the third.
-All seven lie to the right of their controls. Even the smallest increase,
-**0.00367170** in the third row, survives a check over the whole schedule.
+Read the last row first. Without eligibility the market clears at
+**0.5** (square). With eligibility it clears at **0.50367170** (circle).
+The difference is **0.00367170**. [Change the fund fee](https://mateobodon.com/work/collateral)
+to see when the direction reverses.
 
-The diamonds ask a different question. What happens if the investor can
-switch into the fund but must keep the original position size? With the
-adoption rule unchanged, each spread falls below control. This mechanical
-comparison illustrates the role of quantity. The model examples neither
-select an equilibrium nor measure real-world effects or welfare.
+At the old spread, each fund unit needs half a bill. The investor buys
+just over two units, requiring about **1.01193 bills** in place of one.
+Freeze the quantity at one unit and allow the same choice between the
+fund and direct holdings. The spread falls to **0.32169906** (diamond).
+
+The first two schedules each have three clearing spreads under
+eligibility. All seven circles lie to the right of their controls. All
+three diamonds lie to the left. These model calculations leave equilibrium
+selection and welfare open. They use no observed market data.
 
 ## Reproduce the comparison
 
@@ -29,22 +38,22 @@ python3 code/reproduce.py --clearing
 python3 code/preview.py
 ```
 
-The first command runs the original arithmetic checks, isolates the
-clearing spreads and runs eight tests, including a separate evaluation of
-all 5,804 CSV rows. Omit `--clearing` for the original checks alone.
-The second verifies the chart byte for byte and writes
-`work/reproduction/adoption.html`. Open it locally to see why the first
-diamond requires **partial adoption**. At spread 0.25, full adoption
-leaves bills unsold while zero adoption creates excess demand.
+The first command checks the original arithmetic and isolates the
+clearing spreads. Its tests also check all 5,804 rows of the supplied
+CSV files. Omit `--clearing` for the original checks alone.
+
+The second command rebuilds the chart and checks it byte for byte.
+Open `work/reproduction/adoption.html` with `spreads.svg` beside
+it to see why the first diamond requires **partial adoption**.
+At a spread of 0.25, full adoption leaves bills unsold while zero
+adoption creates excess demand.
 
 ## Check the reasoning
 
-OpenAI Codex wrote the [clearing argument and results](CLEARING.md),
-[certificate](code/certify_clearing.py), [tests](tests/test_clearing.py),
-reader previews and integration edits from the public 1.0.0 schedules.
-The argument also shows how a small fee change can reverse the third
-comparison. The original arithmetic programs, tables and article figures
-are unchanged.
+The [clearing argument and results](CLEARING.md) reconstruct the last
+row. Its direction depends on the fee. In that schedule, raising the
+fee from 1/16 to 0.065025 moves the eligible spread just below 0.5.
+See the [threshold calculation](CLEARING.md#where-the-unique-example-changes-direction).
 
 - [Original figures](figures/README.md) show demand, supply and the activity boundary.
 - [Reproduction guide](REPRODUCE.md) explains the [manifest](SCIENTIFIC_MANIFEST.json),
@@ -52,22 +61,20 @@ are unchanged.
 
 ## Can an old success survive a failed rerun?
 
-An earlier runner could leave a successful receipt in place when a
-later run failed its first input check. The revised runner marks that
-receipt incomplete first. Only a completed run can replace it with a
-pass. Each run starts in a fresh directory. Even when a plotting program
-exits successfully, the runner rejects a missing chart. The
-[regression tests](tests/test_receipt.py) include a rerun with old
-figures still on disk.
+A previous run’s files can remain on disk. Check the exit status and
+`work/reproduction/receipt.json`. The runner marks the receipt incomplete
+before it checks inputs. The [rerun guide](REPRODUCE.md#checking-a-failed-rerun)
+explains how the [tests](tests/test_receipt.py) catch stale results.
 
-OpenAI Codex wrote these checks and the revised runner logic. The
-[reproduction guide](REPRODUCE.md#checking-a-failed-rerun) gives the
-command and explains the limits of the receipt.
+Codex added the clearing argument, [certificate](code/certify_clearing.py),
+[tests](tests/test_clearing.py), fixed-quantity and fee comparisons,
+reader previews, rerun checks and runner updates to the public 1.0.0
+materials. The original arithmetic programs, tables and article figures
+are unchanged.
 
 ## Cite and reuse
 
-Version `1.1.0-rc.2` identifies this development copy of the software.
-It does not identify an article version or indicate a hosted release.
-The article is held separately.
+The software is a development build (`1.1.0-rc.2`). The article is held
+separately.
 See [citation and authorship](CITATION.cff) and the [scope](RIGHTS.md)
 of the [MIT license](LICENSE).
