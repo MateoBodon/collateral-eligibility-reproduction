@@ -15,8 +15,8 @@
     },
     {
       "path": "CLEARING.md",
-      "bytes": 7505,
-      "sha256": "816c359e4cfad8a0c9fcfaa4847046387462026e25a263a2f882d5e59a419093"
+      "bytes": 9921,
+      "sha256": "0dc912da1838b639fddb2952eff4ddfd02428134937ad709d3f7f422d7428d1c"
     },
     {
       "path": "LICENSE",
@@ -25,13 +25,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 3726,
-      "sha256": "89dec41287e553ead8afb58bed2ca099ff9c367889e2a57ebb7e243d7c7901ed"
+      "bytes": 3631,
+      "sha256": "4662c81362d9c2581b23ba6dcc19adec68945168adaaa0330667e14e522c5241"
     },
     {
       "path": "REPRODUCE.md",
-      "bytes": 5671,
-      "sha256": "01db1e3c9d2737cf20fc90d82ae11f79c296c9de87e6888631c78d40d7a59527"
+      "bytes": 7647,
+      "sha256": "f6f5ce236b5e904f6921ae0a7d482c1300f8a6682fd0ad5414828ebf69623d50"
     },
     {
       "path": "RIGHTS.md",

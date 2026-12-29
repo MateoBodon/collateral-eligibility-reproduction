@@ -1,151 +1,261 @@
-# Which spreads clear the bill market?
+<a name="which-spreads-clear-the-bill-market"></a>
 
-In the three public examples, **every eligible clearing spread exceeds the
-control spread**. Hold the eligible investor's quantity fixed at its control
-value and the spread falls in all three. The fixed-quantity exercise keeps
-the adoption rule unchanged. It is a mechanical comparison of bill demand,
-with no claim about causality, equilibrium selection or welfare.
+# Treasury bill demand and the clearing spread
 
-### Three ways to clear the market
+In each of the three model economies, the spread rises when investors
+can post money market fund units as collateral. The first two economies
+have several possible clearing spreads. **Every one exceeds its own
+control.** Keep the eligible investor’s quantity at its original level
+and the spread falls in all three.
 
-- **Capped ineligible demand.** The control clears at 0.39458058.
-  Eligibility gives 0.52950685, 0.75 or 0.86111111. Even the lowest
-  spread rises by 0.13492628. Fixing quantity gives 0.25.
-- **Responsive ineligible demand.** The control clears at 0.5.
-  Eligibility gives 0.66730521, 0.75 or 0.84824236. The smallest
-  rise is 0.16730521. Fixing quantity gives 0.47177979.
-- **Unique reversal.** The spread goes from 0.5 to 0.50367170.
-  Fixing quantity gives 0.32169906. Here the increase under eligibility is just
-  0.00367170, the smallest of the three.
+Holding the number of units fixed isolates the saving from replacing
+one bill with a fund unit that requires only a fraction of a bill.
+The investor’s response to cheaper collateral can outweigh that saving.
 
-Units are model spreads with exit at 1. Values are rounded to eight decimal
-places. The [certificate](code/certify_clearing.py) outputs pairs of exact
-rational endpoints, including identical endpoints for exact witnesses.
-Run from the repository root with Python 3.12 and its standard library.
+<a name="three-ways-to-clear-the-market"></a>
 
-```sh
-python3 code/reproduce.py --clearing
-```
+## Clearing spreads
 
-Open `work/reproduction/clearing.stdout.txt` for the intervals. The
-[tests](tests/test_clearing.py) independently evaluate the demand formulas in
-50-digit decimal arithmetic, check all 5,804 distributed CSV rows and exercise
-failure cases. The CSVs supply cross-checks only. No grid enters the root count.
+The control excludes fund units from eligible collateral. The
+fixed-quantity comparison lets the investor switch into the fund
+without changing the size of the position. In all three examples
+the fund charges 1/16 and exits at a spread of 1 in model units.
 
-## Reconstruct one point on the chart
+In [Figure 1](figures/equilibrium_comparison.pdf) the two economies
+differ in how investors who cannot use fund units respond to the
+spread.
 
-A clearing spread makes total bill demand equal supply $S$. Before exit,
-$t=1-d$ is the number of bills behind one fund unit. The unit costs
-$f+dt$ in the model, compared with $d$ for a direct holding. The difference
-is $f-d^2$. Eligibility permits switching when $d>\sqrt f$ and either choice
-at equality. The three original schedules use $f=1/16$.
+- **Capped demand.** The control clears at 0.39458058. With
+  eligibility, the market can clear at 0.52950685, 0.75 or
+  0.86111111. Even the lowest spread rises by 0.13492628.
+  Holding quantity fixed brings the spread down to 0.25.
+- **Responsive demand.** The control clears at 0.5. Eligibility
+  gives three possible spreads, 0.66730521, 0.75 and 0.84824236.
+  The smallest increase is 0.16730521. Fixing the investor’s
+  quantity instead gives 0.47177979.
 
-Write $I(d)=\min(H,B/d)$ for ineligible demand and
-$Q(p)=\min(W,(K/p)^{n/q})$ for the eligible investor's quantity at cost $p$.
-Before exit, the two formulas for aggregate demand are
+[Figure 2](figures/unique_reversal.pdf) isolates the case with
+**one equilibrium**. The spread rises from 0.5 to 0.50367170,
+an increase of just 0.00367170. At fixed quantity it falls to
+0.32169906.
+
+The increases use unrounded values. These comparisons leave
+equilibrium selection and welfare open.
+
+<a name="reconstruct-one-point-on-the-chart"></a>
+
+## From the cost of collateral to bill demand
+
+At spread $d$ before exit, one fund unit holds $t=1-d$ bills. It
+costs $p=f+dt$ to obtain a unit of collateral through the fund, or
+$d$ to hold a bill directly. The difference $p-d=f-d^2$ determines
+adoption. The fund is cheaper above $d=\sqrt f$. At equality the
+investor can divide the position between both forms.
+
+Let $S$ denote bill supply. Investors who can only hold bills demand
+$I(d)=\min(H,B/d)$. The investor who can switch wants
+$Q(p)=\min(W,(K/p)^{n/q})$ units at cost $p$. Other fund holdings
+contribute $t/4$ bills. Total demand before exit is
 
 $$
-D_0=t/4+I(d)+Q(d),\qquad D_+=t/4+I(d)+tQ(f+dt).
+\begin{aligned}
+D_0(d)&=t/4+I(d)+Q(d),\\
+D_+(d)&=t/4+I(d)+tQ(p).
+\end{aligned}
 $$
 
-| Input | Capped | Responsive | Unique |
-|---|---:|---:|---:|
-| Supply $S$ | 9/16 | 9/16 | 13/8 |
-| Budget $B$ | 1/4 | 3/16 | 1/4 |
-| Cap $H$ | 1/4 | 1/2 | 1 |
-| Cap $W$ | 2 | 2 | 3 |
-| Scale $K$ | 1/4 | 1/4 | 1/2 |
-| $n/q$ | 4 | 4 | 3/2 |
+Use $D_0$ for direct holdings and $D_+$ for full adoption. At the
+tie, all demand levels between them are feasible. The market clears
+when supply equals a feasible level of demand.
 
-In the unique example at $d=1/2$, background demand is $1/8+1/2=5/8$.
-The eligible investor holds one bill directly. Together these clear
-the control market at $13/8$. A fund unit costs $5/16$, so the investor
-chooses $(8/5)^{3/2}$ units. Each needs only half a bill, yet the new
-position uses about **1.01193 bills**. Holding the position at one unit
-would use **0.5 bills**. This explains why the circle and diamond in the
-last row fall on opposite sides of the square.
+| Input | Fig. 1 | Fig. 2 |
+|---|---:|---:|
+| Supply $S$ | 9/16 | 13/8 |
+| Cap $W$ | 2 | 3 |
+| Scale $K$ | 1/4 | 1/2 |
+| Exponent $n/q$ | 4 | 3/2 |
 
-## What the fixed-quantity comparison holds constant
+The remaining inputs are the ineligible investors’ budget $B$
+and cap $H$. In Figure 1(a) both are 1/4. In Figure 1(b) the
+budget is 3/16 and the cap is 1/2. Figure 2 uses a budget of
+1/4 and a cap of 1.
 
-Write the spread as $d$, the fund bill weight as $t=1-d$ before exit and
-ineligible demand as $I(d)$. At control clearing $d_0$, the eligible investor
-holds $Q_0=S-t(d_0)/4-I(d_0)$ bills. Freeze this quantity in both regimes.
-The investor can still switch from direct holdings to the fund, whose bills
-per unit are $t$. All other schedules and supply stay fixed.
+### One bill at the control spread
 
-The control still clears at $d_0$. Under adoption, demand becomes
-$t/4+I(d)+tQ_0$. In the capped example, at the tie $d=1/4$ the two pure
-choices straddle supply. The investor is indifferent and can divide the
-position. Placing about **89.720716%** of it in the fund clears the market.
-A root finder that drops this vertical segment would miss the solution.
+In Figure 2 the control clears at $d=1/2$. Other fund
+holdings and ineligible investors account for $1/8+1/2=5/8$ bills.
+The eligible investor holds one bill directly. Together these
+positions exhaust the $13/8$ supply.
 
-At the tie, the rest of the market demands $7/16$ bills and supply is
-$9/16$. If $m$ is the share of the position in the fund, clearing requires
-$Q_0(1-m/4)=1/8$. This gives the mixture weight above.
+At the same spread the fund costs $1/16+1/4=5/16$ per unit.
+The quantity rule gives
 
-The exact control quantity lies between the two residual quantities obtained
-from its enclosing interval. The fixed-quantity clearing spread is
-nondecreasing in that quantity because demand rises with quantity and falls
-with spread. The program encloses the result by solving at both endpoints.
+$$
+Q(5/16)=(8/5)^{3/2}\approx2.02386.
+$$
+
+Half a bill backs each unit, so the fund needs about **1.01193
+bills** for this investor. The additional 0.01193 is excess demand
+at the old spread. It is distinct from the **0.00367 rise in spread**
+needed to clear the market. If the investor instead replaces one
+bill with just one fund unit, the fund needs only half a bill.
+
+<a name="what-the-fixed-quantity-comparison-holds-constant"></a>
+
+## Fixed quantity and partial adoption
+
+At the control spread $d_0$, the investor holds the residual supply
+
+$$
+Q_0=S-(1-d_0)/4-I(d_0).
+$$
+
+Hold this quantity fixed under both rules and leave the adoption
+decision, other demand and supply unchanged. The control still clears
+at $d_0$. With full adoption the last term of demand becomes $tQ_0$.
+
+The first diamond on the [spread chart](docs/spreads.svg) illustrates
+a case that a search for a smooth crossing would miss. At the tie
+$d=1/4$, other demand is $7/16$ and supply is $9/16$. The investor
+must therefore use exactly $1/8$ of a bill. The original position
+is about 0.161145 units. Holding all of it directly uses too many
+bills. Moving it all into the fund uses too few.
+
+If $m$ is the fraction of the position in the fund, clearing requires
+
+$$
+Q_0(1-m/4)=1/8.
+$$
+
+A mixture with about **89.720716%** of the position in the fund
+clears the market. At this spread every mixture is optimal for the
+investor. Together they trace a vertical segment on a graph of
+demand against spread.
+
+To bound rounding error in $d_0$, the program computes the
+residual quantity at both ends of its enclosing interval. The
+quantity rises weakly with $d_0$. The fixed-quantity clearing spread
+also rises weakly with quantity, since demand increases with quantity
+and falls with spread. Solving at the two endpoints encloses the result.
 
 ## Where the unique example changes direction
 
-Keep the third schedule, wealth limits and supply fixed. For fees
-$1/16 \le f < 1/4$, the adopted branch is strictly decreasing. With
-$p=f+dt$, the free part of fund bill demand is proportional to $tp^{-3/2}$.
-Its derivative has the sign of $-[2(t-1/8)^2+f-1/32]$. The capped part also
-falls. Control demand falls to the adoption tie at $\sqrt f$, where the
-correspondence fills the downward jump. Demand at exit is below supply.
+Keep the last economy’s wealth caps, supply and other parameters
+fixed. Let $1/16\le f<1/4$. At $d=1/2$ the investor prefers the
+fund and the wealth cap does not bind. Replacing the original bill
+raises demand precisely when
 
-The unique spread therefore moves above $1/2$ exactly when excess demand
-at $1/2$ is positive. The eligible investor is uncapped there. Substitution
-gives $(1+4f)^3<2$. Equality gives **$f=(\sqrt[3]{2}-1)/4$**, about
-0.06498026. This analytical argument covers the interval. The code
-checks two nearby fees whose square roots are rational, so their adoption
-ties can be represented exactly.
+$$
+\frac12\left(\frac{1/2}{f+1/4}\right)^{3/2}>1.
+$$
 
-| Fee | Eligible spread | Direction from 0.5 |
-|---:|---:|---|
-| 0.06497401 | 0.50000916 | Higher |
-| 0.06502500 | 0.49993446 | Lower |
+Equivalently, $(1+4f)^3<2$. The two regimes clear at the same
+spread when
 
-This cutoff applies to the specified calibration and fee interval only.
-The chart and the opening comparison use the original fee $1/16$ for this example.
+$$
+f=\frac{\sqrt[3]{2}-1}{4}\approx0.06498026.
+$$
 
-## Why the root count covers the whole schedule
+To see why this comparison at a single spread determines the
+direction of the change, consider the whole demand curve. Before
+adoption, control demand decreases up to the tie. At the tie,
+mixtures fill the downward jump. After adoption, the uncapped
+part of the investor’s bill demand is proportional to $tp^{-3/2}$.
+Its derivative with respect to $d$ has the sign of
 
-1. The control decreases before the tie and exceeds supply there. Beyond exit
-   both tails are nonincreasing and already below supply. The program checks
-   those bounds, tests the full adoption segment, and splits at the ineligible
-   wealth kink and known witnesses. Each interior split point is tested once.
-2. On a smooth piece set $R=d(S-t/4-I(d))$. The eligible investor contributes
-   $w\min(W,(K/p)^{n/q})$, with $(w,p)=(1,d)$ under control and $(t,f+dt)$
-   after adoption. A negative residual means excess demand. For $R\ge0$,
-   clearing requires both polynomials below to be nonnegative with at least one zero.
+$$
+-\big[2(t-1/8)^2+f-1/32\big],
+$$
 
-   $$
-   C=dwW-R,\qquad E=(dw)^qK^n-R^qp^n.
-   $$
+which is negative throughout this fee interval. The capped part
+also falls. Demand at exit is below supply, so the clearing spread
+is unique. Positive excess demand at $1/2$ puts it above $1/2$.
+Negative excess demand puts it below.
 
-   The sign guard on $R$ prevents false roots from squaring in the unique
-   case. For a fixed quantity, use $C$ alone with $W$ replaced by $Q_0$.
-3. On each open interval $(a,b)$ substitute $d=(a+bz)/(1+z)$ and clear
-   positive denominators. Positive $z$ covers the interval exactly. By
-   Descartes' rule, a coefficient sequence with no sign change excludes
-   roots, while one change gives exactly one positive root. The program
-   counts a root only when the other constraint and residual permit it.
-   Otherwise it subdivides. A nonpoint bracket must have opposite
-   endpoint signs and width at most $10^{-14}$. An unresolved interval
-   stops the run.
+The argument covers the stated interval for this economy. The
+program checks two fees on opposite sides of the threshold. Their
+square roots are rational, so it can represent the adoption ties
+exactly.
 
-This procedure is specific to the supplied cases. It requires strictly
-positive control excess demand at the adoption tie and strictly negative
-excess demand at exit on the branch being tested. Changing supply so
-control clears exactly at the tie triggers a stop. It would require a
+| Fund fee | Eligible spread |
+|---:|---:|
+| 0.06497401 | 0.50000916 |
+| 0.06502500 | 0.49993446 |
+
+[Figure 2(b)](figures/unique_reversal.pdf) shows sufficient fee
+bounds as elasticity varies, subject to the article’s wealth and
+supply conditions. The calculation here fixes elasticity at 3/2
+and asks exactly where the sign changes in this one economy.
+
+<a name="why-the-root-count-covers-the-whole-schedule"></a>
+
+## Counting all clearing spreads
+
+A drawing grid can skip a crossing or a mixture at indifference.
+The [certificate](code/certify_clearing.py) instead counts solutions
+between known breakpoints using rational arithmetic.
+
+### Endpoints and changes in demand
+
+Control demand decreases up to the adoption tie and exceeds supply
+there. Beyond exit both tails are nonincreasing and already below
+supply. The program checks these bounds, tests the adoption segment,
+then splits the remaining interval at the ineligible wealth cap and
+the reference spreads $1/2$ and $3/4$. It checks each interior split
+point exactly once.
+
+### The wealth cap and the uncapped quantity
+
+On each smooth piece put $R=d(S-t/4-I(d))$. A negative residual
+already means excess demand. For $R\ge0$, write $(w,p)=(1,d)$
+under control and $(w,p)=(t,f+dt)$ after adoption. The investor
+contributes $w\min(W,(K/p)^{n/q})$ bills. To meet the residual,
+both the cap and the uncapped quantity must suffice, and at least
+one must match it exactly.
+
+After clearing positive denominators, this requires two nonnegative
+expressions with at least one zero.
+
+$$
+\begin{aligned}
+C&=dwW-R,\\
+E&=(dw)^qK^n-R^qp^n.
+\end{aligned}
+$$
+
+Checking the sign of $R$ first prevents spurious roots from squaring
+a negative residual in the unique case. With fixed quantity, use
+$C$ alone and replace $W$ by $Q_0$.
+
+### Exact counts on open intervals
+
+For an open interval $(a,b)$, substitute $d=(a+bz)/(1+z)$ and
+clear positive denominators. Positive $z$ now covers the interval
+exactly. By Descartes’ rule of signs, no sign change in the nonzero
+coefficients excludes a positive root. One change gives exactly one.
+
+The program accepts a root only when the other constraint and
+residual allow it. It subdivides intervals that remain undecided. Every nonpoint root
+bracket must have opposite endpoint signs and width at most
+$10^{-14}$. If an interval remains unresolved, the program stops.
+It also stops when the outer checks fail. For instance, a supply that
+makes the control clear exactly at the adoption tie would need a
 separate endpoint argument.
 
-Codex wrote this independent check, tests and note using the public v1.0.0
-reproduction materials for Mateo Bodon's *When Collateral Eligibility Increases
-Treasury Scarcity*. The fixed-quantity and fee comparisons are additional
-diagnostics. The check covers the displayed schedules only. It makes no
-empirical claim or assessment of the separately held article's proofs.
+## Reproduce the intervals
+
+Run `python3 code/reproduce.py --clearing` from the repository root
+with Python 3.12. The [reproduction guide](REPRODUCE.md) identifies
+the output files. In `work/reproduction/clearing.stdout.txt` each
+pair of rational endpoints encloses one value. Equal endpoints
+identify an exact solution.
+
+The [tests](tests/test_clearing.py) evaluate demand independently
+with 50-digit decimal arithmetic and check all 5,804 rows of the
+[figure tables](figures/README.md). None of the plotted coordinates
+enters the root count.
+
+Codex wrote this supplemental argument, check and tests from Mateo
+Bodon’s public 1.0.0 reproduction materials for *When Collateral
+Eligibility Increases Treasury Scarcity*. The fixed-quantity and
+fee comparisons extend the checks of the three schedules.

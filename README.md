@@ -1,80 +1,83 @@
 # When Collateral Eligibility Increases Treasury Scarcity
 
-**A fund can use fewer Treasury bills per unit and still need more
-bills in total.** In these examples from Mateo Bodon’s model, an
-investor can choose between holding bills directly and using eligible
-fund units as collateral. At the original spread, the fund costs
-less. The investor buys enough extra units to outweigh the saving
-on each one.
+A money market fund can use fewer Treasury bills per unit of collateral
+and still need more bills in total. Once investors can post fund units
+as collateral, the lower cost can induce them to buy enough extra units
+to outweigh the saving on each one.
 
-The horizontal axis shows the spread at which bill demand equals supply.
-Spreads use model units, with fund exit at 1. The fund fee is 1/16. The
-vertical offsets simply separate the markers.
+In one of Mateo Bodon’s model economies, an investor initially holds
+one bill. At the original spread, a unit of collateral costs **1/2**
+through a direct holding and **5/16** through the fund. The investor
+buys just over two fund units. Each needs half a bill, so together
+they require **1.01193 bills**. With supply fixed, the old spread
+leaves buyers short.
 
-![Across three model schedules, all seven eligible clearing spreads exceed their respective controls. Holding quantity fixed puts all three spreads below control.](docs/spreads.svg)
+<a name="check-the-reasoning"></a>
 
-Read the last row first. Without eligibility the market clears at
-**0.5** (square). With eligibility it clears at **0.50367170** (circle).
-The difference is **0.00367170**. [Change the fund fee](https://mateobodon.com/work/collateral)
-to see when the direction reverses.
+## Bill demand and the scarcity spread
 
-At the old spread, each fund unit needs half a bill. The investor buys
-just over two units, requiring about **1.01193 bills** in place of one.
-Freeze the quantity at one unit and allow the same choice between the
-fund and direct holdings. The spread falls to **0.32169906** (diamond).
+A higher clearing spread signals greater scarcity. In this example
+the spread must rise from **0.5 to 0.50367** to bring demand back
+in line with supply. Let the investor switch into the fund but
+keep the position at one unit, and the spread falls to **0.32170**.
+The last row shows both outcomes.
 
-The first two schedules each have three clearing spreads under
-eligibility. All seven circles lie to the right of their controls. All
-three diamonds lie to the left. These model calculations leave equilibrium
-selection and welfare open. They use no observed market data.
+![In three model economies every spread with eligibility is higher than its control. Holding the investor’s quantity fixed puts each spread below its control.](docs/spreads.svg)
+
+Each circle marks a possible clearing spread with eligibility. In the
+first two economies, demand crosses supply three times. Even the lowest
+of those spreads exceeds the spread without eligibility (square).
+The diamonds show the reversal when quantity stays fixed. Only
+horizontal position measures spread. The fund exits at 1 in model units.
+
+The [clearing argument](CLEARING.md) accounts for every crossing.
+It leaves open which equilibrium investors reach and whether they
+benefit. The [original figures](figures/README.md) show the demand
+curves and the role of fixed collateral obligations.
+
+## The fee that reverses the result
+
+All three examples use a fund fee of 1/16, or 0.0625. In the last
+economy the increase in scarcity disappears at a fee near **0.06498**.
+A fee of 0.065025 puts the clearing spread just below 0.5.
+
+[Change the fund fee](https://mateobodon.com/work/collateral) or
+[derive the threshold](CLEARING.md#where-the-unique-example-changes-direction)
+for this economy.
 
 ## Reproduce the comparison
 
-Run from the repository root with Python 3.12 and assertions enabled.
-Both commands use only the standard library.
+Run both commands from the repository root with Python 3.12 and
+assertions enabled. They use only the standard library.
 
 ```sh
-python3 code/reproduce.py --clearing
+python3 code/reproduce.py \
+  --clearing
 python3 code/preview.py
 ```
 
-The first command checks the original arithmetic and isolates the
-clearing spreads. Its tests also check all 5,804 rows of the supplied
-CSV files. Omit `--clearing` for the original checks alone.
+The first command checks the original arithmetic and brackets the
+clearing spreads. The second rebuilds the chart. In `work/reproduction/`,
+open `adoption.html` with `spreads.svg` beside it to examine the first
+diamond. At a spread of 0.25, only a mix of fund units and direct
+holdings clears that market.
 
-The second command rebuilds the chart and checks it byte for byte.
-Open `work/reproduction/adoption.html` with `spreads.svg` beside
-it to see why the first diamond requires **partial adoption**.
-At a spread of 0.25, full adoption leaves bills unsold while zero
-adoption creates excess demand.
+<a name="can-an-old-success-survive-a-failed-rerun"></a>
 
-## Check the reasoning
-
-The [clearing argument and results](CLEARING.md) reconstruct the last
-row. Its direction depends on the fee. In that schedule, raising the
-fee from 1/16 to 0.065025 moves the eligible spread just below 0.5.
-See the [threshold calculation](CLEARING.md#where-the-unique-example-changes-direction).
-
-- [Original figures](figures/README.md) show demand, supply and the activity boundary.
-- [Reproduction guide](REPRODUCE.md) explains the [manifest](SCIENTIFIC_MANIFEST.json),
-  exact intervals, test logs and optional figure rebuild.
-
-## Can an old success survive a failed rerun?
-
-A previous run’s files can remain on disk. Check the exit status and
-`work/reproduction/receipt.json`. The runner marks the receipt incomplete
-before it checks inputs. The [rerun guide](REPRODUCE.md#checking-a-failed-rerun)
-explains how the [tests](tests/test_receipt.py) catch stale results.
-
-Codex added the clearing argument, [certificate](code/certify_clearing.py),
-[tests](tests/test_clearing.py), fixed-quantity and fee comparisons,
-reader previews, rerun checks and runner updates to the public 1.0.0
-materials. The original arithmetic programs, tables and article figures
-are unchanged.
+A failed rerun can leave earlier outputs on disk. The
+[reproduction guide](REPRODUCE.md) explains the
+[input manifest](SCIENTIFIC_MANIFEST.json), the intervals and
+[how to check the latest run](REPRODUCE.md#checking-a-failed-rerun).
 
 ## Cite and reuse
 
-The software is a development build (`1.1.0-rc.2`). The article is held
-separately.
-See [citation and authorship](CITATION.cff) and the [scope](RIGHTS.md)
-of the [MIT license](LICENSE).
+Cite Mateo Bodon’s article and the [software](CITATION.cff) separately.
+This development build (`1.1.0-rc.2`) preserves the original arithmetic
+programs, tables and article figures. Codex added the
+[clearing certificate](code/certify_clearing.py), its [tests](tests/test_clearing.py),
+the fixed-quantity and fee comparisons, reader previews,
+[rerun checks](tests/test_receipt.py), runner updates and guide revisions
+to the public 1.0.0 materials.
+
+The [MIT license](LICENSE) applies to the [code and documentation](RIGHTS.md).
+The article is held separately.

@@ -1,119 +1,183 @@
-# Reproduction instructions
+<a name="reproduction-instructions"></a>
 
-When Collateral Eligibility Increases Treasury Scarcity
+# Reproducing the Treasury bill comparison
 
-Run every command below from the repository root with Python 3.12. The model
-parameters are specified in the programs and the figure guide. No external
-dataset is downloaded. Omit Python’s `-O` option. The checks intentionally
-use assertions.
+To verify the direction of the spread change, check **every** spread
+that clears the market. The original calculations give exact examples.
+The additional clearing calculation determines whether another
+solution could reverse the comparison.
 
-## Standard checks
+Run the commands from the repository root with Python 3.12. Leave
+assertions enabled by omitting `-O` and unsetting `PYTHONOPTIMIZE`.
+Use one run per checkout at a time. All calculations work offline.
+Only the original figure rebuild needs extra packages.
 
-```sh
-python3 code/reproduce.py
-```
+<a name="optional-check-of-the-complete-clearing-sets"></a>
 
-The runner verifies the manifest, executes the three arithmetic programs through
-`verify_reproduction.py`, and rechecks that the supplied files are unchanged.
-It writes a receipt and program outputs under `work/reproduction/`. A failure
-stops the run and identifies the output to inspect.
-
-Use one run per checkout at a time. Check the exit status first.
-For a valid invocation, the runner replaces the old receipt with
-an incomplete one before it reads the manifest. A successful run ends
-with `status` set to `passed` and `all_requested_checks_passed` set to
-`true`. Inspect the checks listed there to see which options ran.
-Running the separate chart preview leaves that receipt alone.
-
-Each run uses a fresh copy of the verified inputs. The runner checks
-new outputs there before moving them into the work directory. Files
-from other runs can remain there. Use the receipt to tell what was
-rebuilt. A failed run can leave a mixture of files, so only use
-outputs from a successful run. Use a trusted Python interpreter and
-the stated dependencies. Checks assume that the programs execute as
-written.
-
-The runner checks the file names against a fixed list digest, verifies
-the size and SHA-256 of each input and compares the manifest bytes before
-and after execution. This detects internal disagreement. It cannot
-authenticate a substitute copy of both the runner and its inputs.
-
-| Article result | Program in `code/` | Checks |
-|---|---|---|
-| Two multiple-equilibrium constructions | `verify_multiple.py` | 38 exact comparisons and one polynomial identity |
-| Separate unique-equilibrium construction | `verify_unique.py` | 14 scalar and polynomial checks |
-| Endogenous activity and expenditure conditions | `verify_activity.py` | 26 diagnostics, including two floating-point logarithm checks |
-
-Each program can also be run directly with `python3 code/PROGRAM.py`, replacing
-`PROGRAM.py` with the chosen filename. The analytical proofs establish existence,
-equilibrium ordering and global conditions; these programs check their supporting
-arithmetic and algebra.
-
-## Checking a failed rerun
-
-Run `python3 tests/test_receipt.py -v` to exercise the command in
-temporary copies. Each starts with a previous success. Changing an
-input, emptying the manifest, duplicating a name, substituting a
-different version, disabling assertions or failing the first program
-must give a nonzero exit status and an incomplete receipt. Separate
-tests simulate a successful exit with missing outputs. They leave
-old files in place and check that the rerun fails anyway.
-
-## Optional check of the complete clearing sets
+## Find every clearing spread
 
 ```sh
-python3 code/reproduce.py --clearing
+python3 code/reproduce.py \
+  --clearing
 ```
 
-This adds the independent [clearing check](CLEARING.md) to the standard run
-using only Python's standard library. The runner writes rational intervals to
-`work/reproduction/clearing.stdout.txt`, test output to
-`work/reproduction/clearing_tests.stderr.txt` and the status of both steps to
-`work/reproduction/receipt.json`. The independent check covers the three public
-schedules, a fixed-quantity comparison and two nearby fees in the third case.
+The command runs the original arithmetic, the
+[clearing calculation](code/certify_clearing.py) and its
+[tests](tests/test_clearing.py). Open
+`work/reproduction/clearing.stdout.txt` for the results.
+The file contains JSON. Each pair of fractions bounds one value,
+with identical endpoints for an exact solution.
 
-## Rebuild the README chart and explore the adoption tie
+Start with `unique`. Its `control` interval has both endpoints
+at 1/2. The only interval in `eligible` lies just above 1/2,
+near 0.50367. The `spread` under `fixed_at_control` lies below
+1/2, near 0.32170. Those are the square, circle and diamond in
+the last row of the [chart](docs/spreads.svg).
+
+In `capped` and `responsive`, each `eligible` list contains three
+intervals. Compare the **lowest** eligible spread with the control.
+The bounds on `least_increase` give the smallest rise that any
+choice among the three can produce. The
+[clearing argument](CLEARING.md) explains how the calculation
+excludes additional solutions between plotted points.
+
+The separate `unique_fee_perturbation` entries give the two nearby
+fees as fractions. They test opposite sides of the
+[fee threshold](CLEARING.md#where-the-unique-example-changes-direction).
+Read `work/reproduction/clearing_tests.stderr.txt` for the test
+report, including the independent checks of the supplied CSV rows.
+The test runner writes to this stream even on success.
+
+<a name="rebuild-the-readme-chart-and-explore-the-adoption-tie"></a>
+
+## Compare adoption choices offline
 
 ```sh
 python3 code/preview.py
 ```
 
-The [preview program](code/preview.py) recomputes the clearing intervals,
-plots their midpoints and compares the rebuilt SVG byte for byte with
-[the supplied chart](docs/spreads.svg). Vertical offsets separate nearby
-markers. Only horizontal position measures spread. The program checks
-demand against supply for three adoption choices at the capped tie using
-both quantity bounds. Open `work/reproduction/adoption.html` in a
-browser to compare them. Keep `spreads.svg` beside it.
+Open `work/reproduction/adoption.html` in a browser with
+`spreads.svg` beside it. In the first economy, fix the investor’s
+position at its original quantity. At spread 0.25 the investor is
+indifferent between bills and fund units. Compare no adoption, full
+adoption and the mixture. Only the mixture uses exactly the supply
+of 9/16 bills.
 
-The preview uses only the standard library and works offline. It writes
-under `work/reproduction/` and leaves the original figures untouched.
+The [preview program](code/preview.py) checks all three choices at
+both endpoints of the quantity interval. It plots the midpoints of
+the clearing intervals and compares the rebuilt SVG with the
+supplied chart byte for byte. Vertical spacing separates markers.
+Only horizontal position measures the spread. The preview leaves
+the main run’s receipt unchanged.
+
+## Standard checks
+
+To run just the article’s arithmetic and algebra, omit `--clearing`.
+
+```sh
+python3 code/reproduce.py
+```
+
+[The arithmetic runner](code/verify_reproduction.py) saves
+`summary.json` and three detailed reports in `work/reproduction/`.
+
+- [`verify_multiple.py`](code/verify_multiple.py) checks the two
+  constructions with three eligible spreads, including the polynomial
+  identity at unit elasticity. The report is `multiple.json`.
+- [`verify_unique.py`](code/verify_unique.py) checks the scalar and
+  polynomial identities for the example with a single eligible
+  spread. The report is `unique.json`.
+- [`verify_activity.py`](code/verify_activity.py) checks expenditure,
+  the effect of a fixed obligation and the wealth cap. Two logarithm
+  comparisons use floating-point arithmetic. The report is `activity.json`.
+
+To inspect one calculation directly, run its program, for example
+`python3 code/verify_unique.py`. That prints the calculation to
+the terminal. The runner collects the reports on disk. These
+programs check arithmetic used in the article’s proofs.
 
 ## Regenerate the original figures
 
-Create an isolated environment and install the pinned dependencies:
+Create an isolated environment with the [pinned packages](requirements.txt).
+Installation may need network access.
 
 ```sh
 python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python code/reproduce.py --plot-python .venv/bin/python
+py=.venv/bin/python
+"$py" -m pip install \
+  -r requirements.txt
+"$py" code/reproduce.py \
+  --plot-python "$py"
 ```
 
-Installation may require network access; reproduction does not. The final
-command also runs the standard checks. It regenerates three vector PDFs and
-PNG previews in `work/reproduction/figure_rebuild/figures/`. The runner
-checks their names and file headers, records the six hashes and compares all
-three CSV coordinate files byte for byte with the supplied values.
+The last command runs the standard checks and
+[draws the analytical functions](code/figures.py) in
+`work/reproduction/figure_rebuild/figures/`.
+Add `--clearing` to include the interval checks in the same run.
 
-`code/figures.py` draws all three figures from explicit analytical functions:
+### Figure 1. Multiple equilibria
 
-| Figure | Output | Coordinates or construction |
-|---|---|---|
-| 1: Multiple-equilibrium comparisons | `equilibrium_comparison.pdf` | `equilibrium_curves.csv`; exact adoption-tie segments are drawn separately |
-| 2: Unique reversal and sufficient fee bounds | `unique_reversal.pdf` | `unique_reversal_curves.csv`, `unique_fee_bounds.csv` |
-| 3: Activity and expenditure boundary | `activity_boundary.pdf` | Line `rho = 1 - m/W` on 401 equally spaced shares in `[0,1]` |
+In [the enlarged panels](figures/equilibrium_comparison.pdf),
+follow each curve through the dotted supply line three times.
+The dot at 3/4 marks one exact solution in each economy. The
+[table](figures/equilibrium_curves.csv) evaluates the adopted
+formula even where the investor prefers direct holdings. Use it
+only where `adopted_formula_valid` is true. The program
+draws the segment of possible mixtures at the adoption tie separately.
 
-Read [figures/README.md](figures/README.md) for the model parameters, units and
-interpretation of the curves. Figure generation uses neither root search nor
-empirical estimation. Image bytes may depend on the plotting environment; the
-runner compares the underlying coordinates exactly.
+### Figure 2. A unique equilibrium
+
+The left panel of [the unique example](figures/unique_reversal.pdf)
+plots [bill demand](figures/unique_reversal_curves.csv) less supply.
+The dot marks the control. The eligible curve crosses zero just
+to its right. The right panel gives [sufficient fee bounds](figures/unique_fee_bounds.csv)
+for different elasticities under the article’s wealth and supply
+assumptions. Its dot marks elasticity 3/2 and fee 1/16.
+
+### Figure 3. Fixed obligations
+
+The [activity boundary](figures/activity_boundary.pdf) separates
+two expenditure responses. If fixed obligations absorb a fraction
+$m/W$ of capacity, the line is $\rho=1-m/W$. At or above it,
+expenditure is nondecreasing in cost. This rules out an increase
+in scarcity when both regimes clear and the control spread is
+unique. Below it, the condition alone leaves the direction open.
+
+The program draws the line at 401 evenly spaced shares from zero
+to one. The endpoint at one represents the limiting case of fully
+fixed obligations. Curvature must remain positive.
+
+The runner compares all three CSVs and the generated
+[figure guide](figures/README.md) byte for byte. It checks the
+names and headers of the three PDFs and PNG previews and records
+their six hashes. Image bytes can vary with the plotting environment.
+
+## Checking a failed rerun
+
+Check the command’s exit status before using the files. On success,
+`work/reproduction/receipt.json` has `status` set to `passed` and
+`all_requested_checks_passed` set to `true`. Check `clearing_requested`
+and `plot_requested` before relying on those outputs. If a program
+fails, inspect its `.stderr.txt` log in the same directory.
+
+After parsing a valid command, the runner marks the receipt
+incomplete before it reads the [manifest](SCIENTIFIC_MANIFEST.json).
+It compares the list of names with a fixed digest and verifies file
+sizes and SHA-256 hashes. Programs run in a fresh copy. Before moving
+outputs into place, the runner rechecks the supplied files and the
+manifest. A failed run can leave a mixture of old and new files.
+
+These checks assume a trusted interpreter, runner and dependencies.
+They detect inconsistent inputs but cannot authenticate a replacement
+of both the runner and its inputs.
+
+```sh
+python3 tests/test_receipt.py -v
+```
+
+The [receipt tests](tests/test_receipt.py) start with a previous
+success in a temporary copy. They require a nonzero exit and an
+incomplete receipt after an input change, an empty manifest, a
+duplicate name, a wrong version, disabled assertions or a failed
+program. They also check that a successful exit without fresh
+figures cannot pass by leaving old files in place.
